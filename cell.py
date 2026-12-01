@@ -5,3 +5,10 @@ class Cell:
         self.col = col
         self.screen = screen
 
+    def set_cell_value(self, value):
+        self.value = value
+
+    def set_sketched_value(self, value):
+        self.value = value
+
+
