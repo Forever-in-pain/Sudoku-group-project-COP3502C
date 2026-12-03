@@ -146,7 +146,8 @@ class SudokuGenerator:
 	Return: None
     '''
     def fill_diagonal(self):
-        pass
+        for i in range(0,self.row_length,3):
+            self.fill_box(i,i)
 
     '''
     DO NOT CHANGE
@@ -212,7 +213,15 @@ class SudokuGenerator:
 	Return: None
     '''
     def remove_cells(self):
-        pass
+        deleted_cells = 0
+        while deleted_cells < self.removed_cells:
+            new_row = random.randint(0, self.row_length-1)
+            new_col = random.randint(0, self.col_length -1)
+
+            if self.board[new_row][new_col] != 0:
+                self.board[new_row][new_col] = 0
+                deleted_cells += 1
+
 
 '''
 DO NOT CHANGE
