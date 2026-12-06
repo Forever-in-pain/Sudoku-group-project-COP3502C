@@ -216,8 +216,7 @@ class SudokuGenerator:
         deleted_cells = 0
         while deleted_cells < self.removed_cells:
             new_row = random.randint(0, self.row_length-1)
-            new_col = random.randint(0, self.col_length -1)
-
+            new_col = random.randint(0, self.box_length  * 3 -1)
             if self.board[new_row][new_col] != 0:
                 self.board[new_row][new_col] = 0
                 deleted_cells += 1

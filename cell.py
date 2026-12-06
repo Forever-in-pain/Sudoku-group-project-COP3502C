@@ -17,6 +17,9 @@ class Cell:
     def draw(self):
         if pygame.font:
             font = pygame.font.Font(None, 64)
-            text = font.render(self.value, True, (10, 10, 10))
-            textpos = text.get_rect(self.row * 32, self.col * 32)
+            if self.value != 0:
+                text = font.render(f"{self.value}", True, (10, 10, 10))
+            else: 
+                text = font.render(f"", True, (10, 10, 10))
+            textpos = text.get_rect(topleft=(self.row * 71, self.col * 71))
             self.screen.blit(text, textpos)
