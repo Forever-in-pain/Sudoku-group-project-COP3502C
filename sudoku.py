@@ -1,5 +1,5 @@
 import pygame
-from sudoku_generator.py import SudokuGenerator
+from sudoku_generator import SudokuGenerator
 
 def draw_grid(screen):
     pass
