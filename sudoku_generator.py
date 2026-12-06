@@ -26,7 +26,7 @@ class SudokuGenerator:
         self.row_length = row_length
         self.removed_cells = removed_cells
         self.board = [[0 for i in range(row_length)] for j in range(row_length)]
-        self.box_length = row_length**0.5
+        self.box_length = int(row_length**0.5)
 
     '''
 	Returns a 2D python list of numbers which represents the board
