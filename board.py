@@ -13,13 +13,13 @@ class Board:
         self.selected = None
 
         if difficulty == "easy":
-            empty = 30
+            removed_cells = 30
         elif difficulty == "medium":
-            empty = 40
+            removed_cells = 40
         elif difficulty == "hard":
-            empty = 50
+            removed_cells = 50
 
-        generator = SudokuGenerator(9, empty)
+        generator = SudokuGenerator(9, removed_cells)
         generator.fill_values()
 
         self.solution = []
