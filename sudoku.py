@@ -160,6 +160,7 @@ def rungame(screen, clock, board):
                     board.clear()
                     value = None
                 elif event.key == pygame.K_RETURN:
+                    value = board.cells[row][col].sketched_value
                     if value != None:
                         board.place_number(value)
 
