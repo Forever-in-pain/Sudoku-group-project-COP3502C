@@ -43,10 +43,6 @@ class Board:
     def draw(self):
         cell_size = self.width // 9
 
-        for r in range(9):
-            for c in range(9):
-                self.cells[r][c].draw()
-
         for i in range(10):
             if i % 3 == 0:
                 line_width = 3
@@ -66,6 +62,11 @@ class Board:
                 (i * cell_size, self.height),
                 line_width,
             )
+
+        for r in range(9):
+            for c in range(9):
+                self.cells[r][c].draw()
+
 
     def select(self, row, col):
         if self.selected:
