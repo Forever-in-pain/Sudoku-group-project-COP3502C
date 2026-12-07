@@ -59,6 +59,7 @@ def rungame(screen, clock, board):
     # try:
         running = True
         result = None
+        value = None
         while running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -68,19 +69,52 @@ def rungame(screen, clock, board):
                     board.select(row, col)
                 elif event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_UP:
-                        row -= 1
-                        board.select(row, col)
-                    if event.key == pygame.K_DOWN:
-                        row += 1
-                        board.select(row, col)
-                    if event.key == pygame.K_LEFT:
-                        col -= 1
-                        board.select(row, col)
-                    if event.key == pygame.K_RIGHT:
-                        col += 1
-                        board.select(row, col)
-
-
+                        if row != 0:
+                            row -= 1
+                            board.select(row, col)
+                    elif event.key == pygame.K_DOWN:
+                        if row != 8:
+                            row += 1
+                            board.select(row, col)
+                    elif event.key == pygame.K_LEFT:
+                        if col != 0:
+                            col -= 1
+                            board.select(row, col)
+                    elif event.key == pygame.K_RIGHT:
+                        if col != 8:
+                            col += 1
+                            board.select(row, col)
+                    elif event.key == pygame.K_1:
+                        value = 1
+                        board.sketch(1)
+                    elif event.key == pygame.K_2:
+                        value = 2
+                        board.sketch(2)
+                    elif event.key == pygame.K_3:
+                        value = 3
+                        board.sketch(3)
+                    elif event.key == pygame.K_4:
+                        value = 4
+                        board.sketch(4)
+                    elif event.key == pygame.K_5:
+                        value = 5
+                        board.sketch(5)
+                    elif event.key == pygame.K_6:
+                        value = 6
+                        board.sketch(6)
+                    elif event.key == pygame.K_7:
+                        value = 7
+                        board.sketch(7)
+                    elif event.key == pygame.K_8:
+                        value = 8
+                        board.sketch(8)
+                    elif event.key == pygame.K_9:
+                        value = 9
+                        board.sketch(9)
+                    elif event.key == pygame.K_BACKSPACE:
+                        board.clear()
+                    elif event.key == pygame.K_RETURN:
+                        board.place_number(value)
 
             if board.is_full() is True:
                 if board.check_board():
