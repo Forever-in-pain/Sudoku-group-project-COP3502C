@@ -36,20 +36,48 @@ def difficulty_screen(screen):
 
     return difficulty_mode
 
+def win_screen(screen):
+    font = pygame.font.SysFont(None, 100)
+    win_text = font.render("WIN!", True, "Navy")
+    text_rect_win = win_text.get_rect(center=(320, 140))
+    screen.fill("white")
+    screen.blit(win_text, text_rect_win)
+    pygame.display.flip()
+
+def loss_screen(screen):
+    font = pygame.font.SysFont(None, 100)
+    loss_text = font.render("LOSS", True, "Navy")
+    text_rect_loss = loss_text.get_rect(center=(320, 140))
+    screen.fill("white")
+    screen.blit(loss_text, text_rect_loss)
+    pygame.display.flip()
+
+
+
 
 def rungame(screen, clock, board):
-    try:
+    # try:
         running = True
+        result = None
         while running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
+
+            if board.is_full() is True:
+                if board.check_board():
+                    result = "win"
+                else:
+                    result = "loss"
+                return result
+
             screen.fill("white")
             board.draw()
             pygame.display.flip()
             clock.tick(60)
-    finally:
-        pygame.quit()
+
+    # finally:
+    #     pygame.quit()
     
 
 def main():
@@ -57,12 +85,20 @@ def main():
         pygame.init() 
         pygame.font.init()
         screen = pygame.display.set_mode((640, 640))
-        board = Board( 640, 640, screen, "easy")
-        clock = pygame.time.Clock()
-        running = True
-        #menu screen
-        # second param temp chagne later
-        rungame(screen, clock, board)
+        difficulty = difficulty_screen(screen)
+        if difficulty is not None:
+            board = Board( 640, 640, screen, difficulty)
+            clock = pygame.time.Clock()
+            running = True
+            #menu screen
+            # second param temp chagne later
+            result = rungame(screen, clock, board)
+
+            if result == "win":
+                win_screen(screen)
+            if result == "loss":
+                loss_screen(screen)
+
 
     finally:
         pygame.quit()
