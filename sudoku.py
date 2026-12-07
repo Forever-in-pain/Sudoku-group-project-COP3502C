@@ -63,6 +63,9 @@ def rungame(screen, clock, board):
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
+                elif event.type == pygame.MOUSEBUTTONDOWN:
+                    row, col = board.click(event.pos[0], event.pos[1])
+                    board.select(row, col)
 
             if board.is_full() is True:
                 if board.check_board():
@@ -86,10 +89,10 @@ def main():
         pygame.font.init()
         screen = pygame.display.set_mode((640, 640))
         difficulty = difficulty_screen(screen)
-        if difficulty is not None:
+        if difficulty is not None :
             board = Board( 640, 640, screen, difficulty)
             clock = pygame.time.Clock()
-            running = True
+            # running = True
             #menu screen
             # second param temp chagne later
             result = rungame(screen, clock, board)
