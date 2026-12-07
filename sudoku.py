@@ -160,9 +160,10 @@ def rungame(screen, clock, board):
                     board.clear()
                     value = None
                 elif event.key == pygame.K_RETURN:
-                    value = board.cells[row][col].sketched_value
-                    if value != None:
-                        board.place_number(value)
+                    if row != None and col != None:
+                        value = board.cells[row][col].sketched_value
+                        if value != None:
+                            board.place_number(value)
 
 
         if board.is_full() is True:
@@ -201,10 +202,31 @@ def main():
                 if result == "win":
                     win_screen(screen)
                     running = False
+
+
                 elif result == "loss":
-                    result_2 = loss_screen(screen, board)
-                    if result_2 == "reset":
-                        rungame(screen, clock, board)
+                    player_lost = True
+                    while player_lost == True:
+                        result_2 = loss_screen(screen, board)
+                        if result_2 == "reset":
+                            result = rungame(screen, clock, board)
+                            if result == "exit":
+                                running = False
+                                player_lost = False
+                            elif result == "loss":
+                                continue
+                            elif result == "win":
+                                win_screen(screen)
+                                running = False
+                                player_lost = False
+                            elif result == "restart":
+                                difficulty = difficulty_screen(screen)
+                                player_lost = False
+                        elif result_2 == "exit":
+                            running = False
+                            player_lost = False
+
+
 
                 elif result == "restart":
                     difficulty = difficulty_screen(screen)
