@@ -66,6 +66,21 @@ def rungame(screen, clock, board):
                 elif event.type == pygame.MOUSEBUTTONDOWN:
                     row, col = board.click(event.pos[0], event.pos[1])
                     board.select(row, col)
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_UP:
+                        row -= 1
+                        board.select(row, col)
+                    if event.key == pygame.K_DOWN:
+                        row += 1
+                        board.select(row, col)
+                    if event.key == pygame.K_LEFT:
+                        col -= 1
+                        board.select(row, col)
+                    if event.key == pygame.K_RIGHT:
+                        col += 1
+                        board.select(row, col)
+
+
 
             if board.is_full() is True:
                 if board.check_board():
